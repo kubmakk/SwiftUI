@@ -9,8 +9,17 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        TabView {
+        TabView{
+            InfoView()
+                .tabItem {
+                    Label("Info", systemImage: "info.circle")
+                }
+            HelloView()
+                .tabItem {
+                    Label("Hello", systemImage: "hand.thumbsup")
+                }
         }
+
     }
 }
 
