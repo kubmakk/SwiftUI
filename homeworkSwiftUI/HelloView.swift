@@ -8,11 +8,17 @@
 import SwiftUI
 
 struct HelloView: View {
+    @EnvironmentObject var settings: AppSettings
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Text("Hello world")
+            .font(.system(size: settings.fontSize + 16, weight: .bold))
+            .foregroundColor(settings.themeColor)
     }
 }
 
 #Preview {
     HelloView()
+        .environmentObject(AppSettings())
 }
+

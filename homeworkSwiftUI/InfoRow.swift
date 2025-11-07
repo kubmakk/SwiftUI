@@ -9,6 +9,7 @@ import SwiftUI
 
 struct InfoRow: View {
     let post: Post
+    @EnvironmentObject var settings: AppSettings
     
     var body: some View {
         HStack {
@@ -16,9 +17,10 @@ struct InfoRow: View {
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 50, height: 50)
+                .foregroundColor(settings.themeColor)
             
             Text(post.title)
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: settings.fontSize + 2, weight: .semibold))
             
             Spacer()
         }
@@ -28,5 +30,6 @@ struct InfoRow: View {
 
 #Preview {
     InfoRow(post: postsData[0])
+        .environmentObject(AppSettings())
 }
 

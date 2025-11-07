@@ -10,8 +10,8 @@ import SwiftUI
 struct InfoView: View {
     var body: some View {
         NavigationView {
-            List(postsData) {post in
-                NavigationLink(destination: InfoDetails(post: post)){
+            List(postsData) { post in
+                NavigationLink(destination: InfoDetails(post: post)) {
                     InfoRow(post: post)
                 }
             }
@@ -22,4 +22,6 @@ struct InfoView: View {
 
 #Preview {
     InfoView()
+        .environmentObject(AppSettings())
 }
+
