@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct InfoView: View {
+    var titleOn: Bool
     var body: some View {
         NavigationView {
             List(postsData) { post in
@@ -21,7 +22,7 @@ struct InfoView: View {
 }
 
 #Preview {
-    InfoView()
+    InfoView(titleOn: true)
         .environmentObject(AppSettings())
 }
 
