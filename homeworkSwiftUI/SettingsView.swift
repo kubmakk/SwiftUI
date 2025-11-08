@@ -9,13 +9,17 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var settings: AppSettings
-    
+    @Environment(\.colorScheme) var colorScheme
     let themes = ["Синяя", "Зелёная", "Красная", "Фиолетовая"]
     
     var body: some View {
         NavigationView {
             Form {
                 Section(header: Text("Общие настройки")) {
+                    Text(colorScheme == .dark ? "Темная тема" : "Светлая тема")
+                        .foregroundColor(colorScheme == .dark ? .white : .black)
+                    
+                    
                     Toggle("Включить уведомления", isOn: $settings.notificationsEnabled)
                     Toggle("Тёмная тема", isOn: $settings.darkModeEnabled)
                 }
