@@ -8,8 +8,9 @@
 import SwiftUI
 
 struct Post: Identifiable {
-    let id = UUID()
+    let id: String
     let title: String
     let description: String
     let image: Image
+    let imageName: String
 }
