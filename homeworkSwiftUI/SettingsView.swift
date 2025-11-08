@@ -68,5 +68,6 @@ struct SettingsView: View {
 #Preview {
     SettingsView(titleOn: .constant(true))
         .environmentObject(AppSettings())
+        .environmentObject(FavoritesManager())
 }
 

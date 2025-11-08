@@ -25,5 +25,6 @@ struct InfoView: View {
 #Preview {
     InfoView(titleOn: true)
         .environmentObject(AppSettings())
+        .environmentObject(FavoritesManager())
 }
 
