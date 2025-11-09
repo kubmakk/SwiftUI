@@ -10,6 +10,12 @@ import SwiftUI
 struct InfoDetails: View {
     let post: Post
     @EnvironmentObject var settings: AppSettings
+    @EnvironmentObject var favoritesManager: FavoritesManager
+    @State private var isFavoriteAnimating = false
+    
+    var isFavorite: Bool {
+        favoritesManager.isFavorite(post.id)
+    }
     
     var body: some View {
         ScrollView {
@@ -44,6 +50,26 @@ struct InfoDetails: View {
         }
         .navigationTitle(post.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button(action: {
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) {
+                        isFavoriteAnimating = true
+                        favoritesManager.toggleFavorite(post.id)
+                    }
+                    
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        isFavoriteAnimating = false
+                    }
+                }) {
+                    Image(systemName: isFavorite ? "heart.fill" : "heart")
+                        .foregroundColor(isFavorite ? .red : .gray)
+                        .font(.system(size: 22))
+                        .scaleEffect(isFavoriteAnimating ? 1.3 : 1.0)
+                        .rotationEffect(.degrees(isFavoriteAnimating ? 360 : 0))
+                }
+            }
+        }
     }
 }
 
@@ -51,6 +77,7 @@ struct InfoDetails: View {
     NavigationView {
         InfoDetails(post: postsData[0])
             .environmentObject(AppSettings())
+            .environmentObject(FavoritesManager())
     }
 }
 

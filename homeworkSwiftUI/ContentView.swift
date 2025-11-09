@@ -9,20 +9,32 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject var settings: AppSettings
+    @EnvironmentObject var favoritesManager: FavoritesManager
+    @AppStorage("titleOn") private var titleOn: Bool = true
     
     var body: some View {
         TabView {
-            InfoView()
+            InfoView(titleOn: titleOn)
                 .tabItem {
                     Label("База знаний", systemImage: "book.fill")
                 }
             
-            HelloView()
-                .tabItem {
-                    Label("Hello", systemImage: "star.fill")
+            Group {
+                if favoritesManager.favoritePosts.isEmpty {
+                    FavoritesView()
+                        .tabItem {
+                            Label("Избранное", systemImage: "heart.fill")
+                        }
+                } else {
+                    FavoritesView()
+                        .tabItem {
+                            Label("Избранное", systemImage: "heart.fill")
+                        }
+                        .badge(favoritesManager.favoritePosts.count)
                 }
+            }
             
-            SettingsView()
+            SettingsView(titleOn: $titleOn)
                 .tabItem {
                     Label("Настройки", systemImage: "gear")
                 }
@@ -35,4 +47,5 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .environmentObject(AppSettings())
+        .environmentObject(FavoritesManager())
 }

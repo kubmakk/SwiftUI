@@ -31,5 +31,6 @@ struct InfoRow: View {
 #Preview {
     InfoRow(post: postsData[0])
         .environmentObject(AppSettings())
+        .environmentObject(FavoritesManager())
 }
 
