@@ -10,8 +10,6 @@ import SwiftUI
 struct FavoritesView: View {
     @EnvironmentObject var settings: AppSettings
     @EnvironmentObject var favoritesManager: FavoritesManager
-    @State private var showEmptyAnimation = false
-    
     var body: some View {
         NavigationView {
             Group {
@@ -22,8 +20,6 @@ struct FavoritesView: View {
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 100, height: 100)
                             .foregroundColor(settings.themeColor.opacity(0.3))
-                            .scaleEffect(showEmptyAnimation ? 1.0 : 0.8)
-                            .animation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true), value: showEmptyAnimation)
                         
                         Text("Нет избранных советов")
                             .font(.system(size: settings.fontSize + 4, weight: .semibold))
@@ -34,9 +30,6 @@ struct FavoritesView: View {
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 40)
-                    }
-                    .onAppear {
-                        showEmptyAnimation = true
                     }
                 } else {
                     List {
